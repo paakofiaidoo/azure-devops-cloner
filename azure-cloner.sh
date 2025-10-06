@@ -1,8 +1,9 @@
 #!/bin/bash
 
 # Azure DevOps Project Cloner
-# A powerful tool to selectively clone repositories from Azure DevOps
-# https://github.com/yourusername/azure-devops-cloner
+# A powerful tool to selectively clone repositories from Azure DevOps  
+# Author: Paa-Kofi Aidoo <paakofiaidoo17@gmail.com>
+# https://github.com/paakofiaidoo/azure-devops-cloner
 
 set -e
 

@@ -3,8 +3,9 @@
 A powerful, interactive tool for selectively cloning multiple repositories from Azure DevOps projects. Choose exactly which repositories you want to clone with an intuitive interface - no more manual git clone commands!
 
 [![Shell](https://img.shields.io/badge/Shell-Bash/Zsh-green.svg)](https://www.gnu.org/software/bash/)
-[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Linux-blue.svg)](https://github.com/yourusername/azure-devops-cloner)
+[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Linux-blue.svg)](https://github.com/paakofiaidoo/azure-devops-cloner)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Author](https://img.shields.io/badge/Author-Paa--Kofi%20Aidoo-blue.svg)](mailto:paakofiaidoo17@gmail.com)
 
 ## ✨ Features
 
@@ -36,7 +37,7 @@ git --version
 
 ```bash
 # Clone this repository
-git clone https://github.com/yourusername/azure-devops-cloner.git
+git clone https://github.com/paakofiaidoo/azure-devops-cloner.git
 cd azure-devops-cloner
 
 # Make scripts executable
@@ -201,8 +202,8 @@ If this tool helped you, please consider giving it a star! ⭐
 
 ## 📞 Support
 
-- 🐛 **Bug Reports**: [Open an issue](https://github.com/yourusername/azure-devops-cloner/issues)
-- 💡 **Feature Requests**: [Start a discussion](https://github.com/yourusername/azure-devops-cloner/discussions)
+- 🐛 **Bug Reports**: [Open an issue](https://github.com/paakofiaidoo/azure-devops-cloner/issues)
+- 💡 **Feature Requests**: [Start a discussion](https://github.com/paakofiaidoo/azure-devops-cloner/discussions)
 - 📧 **Questions**: Check existing issues or create a new one
 
 ---

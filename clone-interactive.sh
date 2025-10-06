@@ -1,15 +1,67 @@
 #!/bin/bash
 
 # Interactive Azure DevOps Repository Cloner with Checkboxes
-# Usage: ./interactive_clone.sh
+# Usage: ./clone-interactive.sh
 
-ORG_URL="https://Every-Flow@dev.azure.com/Every-Flow/Apps/_git"
+# Colors for output
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[0;33m'
+BLUE='\033[0;34m'
+NC='\033[0m' # No Color
 
-# Read repositories from file
-if [ ! -f "repositories.txt" ]; then
-    echo "❌ repositories.txt file not found!"
-    echo "Run: az repos list --output tsv --query \"[].name\" > repositories.txt"
-    exit 1
+# Load configuration if exists
+if [ -f ".azure-config" ]; then
+    source .azure-config
+else
+    echo -e "${YELLOW}No Azure configuration found. Setting defaults...${NC}"
+    ORG_URL="https://Every-Flow@dev.azure.com/Every-Flow/Apps/_git"
+fi
+
+# Function to fetch repositories
+fetch_repositories() {
+    echo -e "${YELLOW}Fetching repositories from Azure DevOps...${NC}"
+    
+    # Check if Azure CLI is available
+    if ! command -v az &> /dev/null; then
+        echo -e "${RED}❌ Azure CLI not found!${NC}"
+        echo "Please install Azure CLI: brew install azure-cli"
+        exit 1
+    fi
+    
+    # Try to fetch repositories
+    if az repos list --output tsv --query "[].name" > repositories.txt 2>/dev/null; then
+        local count=$(wc -l < repositories.txt)
+        echo -e "${GREEN}✅ Found $count repositories${NC}"
+        return 0
+    else
+        echo -e "${YELLOW}⚠️  Authentication required${NC}"
+        echo "Please authenticate with Azure DevOps:"
+        echo "1. az login"
+        echo "2. az devops login --organization <your-org-url>"
+        echo ""
+        read -p "Press Enter after authentication to retry, or 'q' to quit: " response
+        
+        if [[ "$response" =~ ^[Qq]$ ]]; then
+            exit 1
+        fi
+        
+        # Retry fetching
+        if az repos list --output tsv --query "[].name" > repositories.txt 2>/dev/null; then
+            local count=$(wc -l < repositories.txt)
+            echo -e "${GREEN}✅ Found $count repositories${NC}"
+            return 0
+        else
+            echo -e "${RED}❌ Still unable to fetch repositories${NC}"
+            echo "Please check your Azure DevOps authentication."
+            exit 1
+        fi
+    fi
+}
+
+# Fetch repositories if file doesn't exist or is empty
+if [ ! -f "repositories.txt" ] || [ ! -s "repositories.txt" ]; then
+    fetch_repositories
 fi
 
 # Load repositories into array, filtering out empty lines

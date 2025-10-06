@@ -1,9 +1,19 @@
 #!/bin/bash
 
-# Simple Azure DevOps Repository Cloner
-# Usage: ./simple_clone.sh
+# Manual Azure DevOps Repository Cloner
+# Usage: ./clone-manual.sh
 
-ORG_URL="https://Every-Flow@dev.azure.com/Every-Flow/Apps/_git"
+# Colors for output
+GREEN='\033[0;32m'
+YELLOW='\033[0;33m'
+NC='\033[0m'
+
+# Load configuration if exists
+if [ -f ".azure-config" ]; then
+    source .azure-config
+else
+    ORG_URL="https://Every-Flow@dev.azure.com/Every-Flow/Apps/_git"
+fi
 
 echo "🚀 Azure DevOps Repository Cloner"
 echo "=================================="

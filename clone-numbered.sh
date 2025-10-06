@@ -1,14 +1,42 @@
 #!/bin/bash
 
-# Simple Repository Selector for Azure DevOps
-# Usage: ./select_repos.sh
+# Numbered Repository Selector for Azure DevOps
+# Usage: ./clone-numbered.sh
 
-ORG_URL="https://Every-Flow@dev.azure.com/Every-Flow/Apps/_git"
+# Colors for output
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[0;33m'
+NC='\033[0m'
 
-# Read repositories from file
-if [ ! -f "repositories.txt" ]; then
-    echo "❌ repositories.txt file not found!"
-    exit 1
+# Load configuration if exists
+if [ -f ".azure-config" ]; then
+    source .azure-config
+else
+    ORG_URL="https://Every-Flow@dev.azure.com/Every-Flow/Apps/_git"
+fi
+
+# Function to fetch repositories
+fetch_repositories() {
+    echo -e "${YELLOW}Fetching repositories from Azure DevOps...${NC}"
+    
+    if ! command -v az &> /dev/null; then
+        echo -e "${RED}❌ Azure CLI not found!${NC}"
+        exit 1
+    fi
+    
+    if az repos list --output tsv --query "[].name" > repositories.txt 2>/dev/null; then
+        local count=$(wc -l < repositories.txt)
+        echo -e "${GREEN}✅ Found $count repositories${NC}"
+    else
+        echo -e "${YELLOW}Please authenticate: az login && az devops login${NC}"
+        exit 1
+    fi
+}
+
+# Fetch repositories if needed
+if [ ! -f "repositories.txt" ] || [ ! -s "repositories.txt" ]; then
+    fetch_repositories
 fi
 
 # Load repositories

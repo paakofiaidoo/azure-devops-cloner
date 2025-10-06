@@ -1,0 +1,41 @@
+# Azure DevOps Cloner - Generated Files
+repositories.txt
+.azure-config
+
+# Cloned repositories (adjust patterns as needed)
+# Uncomment the patterns below if you don't want cloned repos in your git history
+# *.Backend.*
+# *.Frontend.*
+# *.Mobile.*
+# *.Desktop.*
+# *.DevOps.*
+# *.Cron.*
+# *.Shop.*
+# *.Web.*
+# *.MISC.*
+# *.Miscellaneous.*
+# *.Ussd.*
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Azure CLI cache
+.azure/
